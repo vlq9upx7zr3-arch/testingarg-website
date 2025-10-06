@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vault Cipher Archive</title>
+<style>
+  body{margin:0;font-family:Inter,Arial;background:#071022;color:#eaf9ff}
+  .wrap{max-width:900px;margin:20px auto;padding:18px}
+  .card{background:linear-gradient(180deg,#07131a,#061021);padding:18px;border-radius:10px}
+  .puzzle{background:#031027;padding:12px;border-radius:8px;font-family:monospace;color:#bfe9ff}
+  input[type=text]{padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:#06101a;color:#eaf9ff}
+  .btn{padding:8px 12px;border-radius:8px;border:1px solid rgba(125,211,252,0.12);background:transparent;color:#7dd3fc;cursor:pointer}
+</style></head><body>
+
+<header style="display:flex;align-items:center;gap:12px;padding:18px 24px;background:linear-gradient(90deg,#071022,#0b1224);color:#dff6ff;">
+  <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;">SV</div>
+  <div>
+    <h1 style="margin:0;font-size:1.1rem;">The Vanishing Vault <small style="color:#bde6ff;opacity:.8">— S.W.O.R.D.S ARG (Fictional)</small></h1>
+    <div style="font-size:0.8rem;color:#9fbfdb;">A classroom-safe alternate reality game to teach digital safety.</div>
+  </div>
+</header>
+
+<div class="wrap"><main class="card"><h2>Cipher Archive</h2>
+<p class="muted">Inside the archive is a short encoded message. Use the Caesar cipher shift indicated by the query key to decode it. If you arrived here without the key, return to the archive page.</p>
+
+<div class="puzzle"><strong>Encrypted:</strong><br><code id="enc">Gur pynff vf: Cebtenz - 4</code></div>
+
+<p class="muted" style="margin-top:8px">Enter the key (from the last clue) and press Decode:</p>
+<input id="keyInput" type="text" placeholder="enter slug (e.g., promise)">
+<button id="decBtn" class="btn">Decode</button>
+
+<div id="out" class="puzzle" style="display:none;margin-top:12px"></div>
+
+<p style="margin-top:12px" class="muted">Once decoded correctly, proceed to the final oath page.</p>
+<p><a id="oathLink" href="oath.html" style="color:#7dd3fc;display:none">Go to the Oath Page →</a></p>
+
+</main></div>
+
+<footer style="padding:14px 24px;margin-top:28px;color:#9fbfdb;background:linear-gradient(180deg,#04121a,#031022);">
+  <div style="max-width:900px;margin:0 auto;font-size:0.9rem;">© S.W.O.R.D.S — The Vanishing Vault (Fictional ARG). For educational use only. This site collects <strong>no</strong> personal data.</div>
+</footer>
+
+
+<script>
+function getQueryParam(name){ const params = new URLSearchParams(location.search); return params.get(name); }
+var preset = getQueryParam('key');
+if(preset){ document.getElementById('keyInput').value = preset; }
+
+function caesarDecode(s, shift){
+  return s.replace(/[A-Za-z]/g, function(c){
+    var base = (c <= 'Z') ? 65 : 97;
+    return String.fromCharCode((c.charCodeAt(0) - base - shift + 26) % 26 + base);
+  });
+}
+
+document.getElementById('decBtn').addEventListener('click', function(){
+  var key = (document.getElementById('keyInput').value || '').trim().toLowerCase();
+  if(!key){ alert('You need the key from the archive (hint: it was the reversed word).'); return; }
+  var shift = 13;
+  if(key === 'promise') shift = 13;
+  var enc = document.getElementById('enc').textContent;
+  var decoded = caesarDecode(enc, shift);
+  var out = document.getElementById('out');
+  out.style.display = 'block';
+  out.textContent = decoded + ' — The final passphrase is: "I STAND"';
+  document.getElementById('oathLink').style.display = 'inline';
+});
+</script>
+</body></html>

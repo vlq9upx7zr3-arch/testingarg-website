@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vault — Subscribe</title>
+<style>
+  body{margin:0;font-family:Inter,system-ui,Arial;background:#071022;color:#e8fbff}
+  .wrap{max-width:900px;margin:20px auto;padding:18px}
+  .card{background:linear-gradient(180deg,#081225,#061021);padding:18px;border-radius:10px}
+  .subscribe-btn{padding:12px 16px;border-radius:10px;border:1px solid rgba(125,211,252,0.12);background:transparent;color:#7dd3fc;cursor:pointer}
+  .sv-overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.7); z-index:1200; visibility:hidden; opacity:0; transition:opacity .25s; }
+  .sv-overlay.show{ visibility:visible; opacity:1; }
+  .sv-modal { background:linear-gradient(180deg,#09121b,#071426); padding:18px; border-radius:12px; width:340px; color:#e6eef6; box-shadow:0 10px 40px rgba(2,6,23,0.6); }
+  .sv-field{width:100%; padding:10px; margin-top:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:#06101a; color:#e6eef6}
+  .sv-cta{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:8px;background:#7dd3fc11;border:1px solid rgba(125,211,252,0.12); color:#7dd3fc; text-decoration:none; cursor:pointer}
+  .vanish-wrap {transition: transform .9s ease, opacity .9s ease; will-change:transform,opacity;}
+  .vanished { transform: translateY(-30px) scale(.3) rotateX(60deg); opacity:0; filter:blur(6px); }
+  .clue { margin-top:12px; padding:10px; background:#021226; border-radius:8px; color:#bfe9ff; font-family:monospace; }
+</style>
+</head>
+<body>
+
+<header style="display:flex;align-items:center;gap:12px;padding:18px 24px;background:linear-gradient(90deg,#071022,#0b1224);color:#dff6ff;">
+  <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;">SV</div>
+  <div>
+    <h1 style="margin:0;font-size:1.1rem;">The Vanishing Vault <small style="color:#bde6ff;opacity:.8">— S.W.O.R.D.S ARG (Fictional)</small></h1>
+    <div style="font-size:0.8rem;color:#9fbfdb;">A classroom-safe alternate reality game to teach digital safety.</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main class="card">
+    <h2>Subscribe to the Vault</h2>
+    <p class="muted">Hovering CTAs and shiny buttons are classic persuasion tools. This subscribe flow is intentionally fictional — enter a <strong>sword name</strong> (alias only) to proceed.</p>
+    <div id="sv-container" class="vanish-wrap">
+      <button id="sv-open" class="subscribe-btn">Subscribe for more updates</button>
+    </div>
+
+    <!-- Modal -->
+    <div id="sv-overlay" class="sv-overlay" role="dialog" aria-hidden="true">
+      <div class="sv-modal" role="document" aria-labelledby="sv-title">
+        <h3 id="sv-title" style="margin:0;font-size:1.05rem">Subscribe to the Vault</h3>
+        <p style="margin:6px 0 0;color:#94a3b8;font-size:0.9rem">Enter your <strong>sword name</strong> (alias only) — this demo does not collect emails.</p>
+        <input id="sv-alias" class="sv-field" placeholder="e.g. NightBlade" autocomplete="off" maxlength="30" />
+        <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end">
+          <button id="sv-cancel" class="sv-cta" style="background:transparent;border:1px solid rgba(255,255,255,0.03)">Cancel</button>
+          <button id="sv-submit" class="sv-cta">Subscribe</button>
+        </div>
+        <div style="font-size:0.8rem;color:#ffb3b3;margin-top:8px">Fictional demo: this does <strong>not</strong> collect or send personal info.</div>
+      </div>
+    </div>
+
+    <div id="sv-clue" class="clue" style="display:none">
+      <strong>CLUE:</strong> PROMISE — The next breadcrumb hides inside the Vault's "archive" (visit <a href="vault2_audio_clue.html" style="color:#7dd3fc">the archive page</a>).
+    </div>
+
+    <p style="margin-top:14px" class="muted">If you completed this step, proceed to <a href="vault2_audio_clue.html" style="color:#7dd3fc">the archive</a> to continue.</p>
+  </main>
+</div>
+
+<footer style="padding:14px 24px;margin-top:28px;color:#9fbfdb;background:linear-gradient(180deg,#04121a,#031022);">
+  <div style="max-width:900px;margin:0 auto;font-size:0.9rem;">© S.W.O.R.D.S — The Vanishing Vault (Fictional ARG). For educational use only. This site collects <strong>no</strong> personal data.</div>
+</footer>
+
+
+<script>
+  const openBtn = document.getElementById('sv-open');
+  const overlay = document.getElementById('sv-overlay');
+  const cancel = document.getElementById('sv-cancel');
+  const submit = document.getElementById('sv-submit');
+  const alias = document.getElementById('sv-alias');
+  const vanishWrap = document.getElementById('sv-container');
+  const clue = document.getElementById('sv-clue');
+
+  openBtn.addEventListener('click', function(){ overlay.classList.add('show'); overlay.setAttribute('aria-hidden','false'); alias.focus(); });
+  cancel.addEventListener('click', function(){ overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); });
+  window.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); } });
+
+  submit.addEventListener('click', function(){ 
+    var val = (alias.value || '').trim();
+    if(val.length < 2){
+      alias.placeholder = 'Pick a stronger sword name!';
+      alias.focus();
+      return;
+    }
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+    vanishWrap.classList.add('vanished');
+    setTimeout(function(){
+      vanishWrap.style.display = 'none';
+      clue.style.display = 'block';
+      var msg = document.createElement('div');
+      msg.style.marginTop = '12px';
+      msg.style.color = '#94a3b8';
+      msg.textContent = 'Welcome, '+val+'. You are now listed in the Vault (fictional).';
+      clue.insertAdjacentElement('afterend', msg);
+    }, 900);
+  });
+</script>
+</body>
+</html>
